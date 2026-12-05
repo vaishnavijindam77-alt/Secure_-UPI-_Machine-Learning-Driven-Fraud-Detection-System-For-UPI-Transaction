@@ -1,0 +1,49 @@
+{% extends "users/index.html" %}
+{% block contents %}
+
+<h2 class="text-center">UPI Fraud Prediction</h2>
+
+<form method="POST" style="max-width:500px;margin:auto;">
+    {% csrf_token %}
+
+    <input type="number" step="0.01" name="amount" class="form-control mb-2" placeholder="Transaction Amount" required>
+
+    <select name="transaction_type" class="form-control mb-2">
+        <option value="PAYMENT">PAYMENT</option>
+        <option value="TRANSFER">TRANSFER</option>
+        <option value="CASH_OUT">CASH_OUT</option>
+        <option value="DEBIT">DEBIT</option>
+    </select>
+
+    <input type="number" step="0.01" name="oldbalanceOrg" class="form-control mb-2" placeholder="Sender Old Balance" required>
+
+    <input type="number" step="0.01" name="oldbalanceDest" class="form-control mb-2" placeholder="Receiver Old Balance" required>
+
+    <button class="btn btn-warning btn-block">Predict</button>
+</form>
+
+
+<!-- ⭐ Prediction Result -->
+
+{% if result %}
+
+    {% if is_fraud %}
+        <div class="alert alert-danger text-center mt-3">
+            🚨 <strong>{{ result }}</strong>
+        </div>
+    {% else %}
+        <div class="alert alert-success text-center mt-3">
+            ✅ <strong>{{ result }}</strong>
+        </div>
+    {% endif %}
+
+{% endif %}
+
+
+{% if error %}
+<div class="alert alert-danger text-center mt-3">
+    {{ error }}
+</div>
+{% endif %}
+
+{% endblock %}
